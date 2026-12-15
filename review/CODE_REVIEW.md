@@ -54,3 +54,9 @@ python -m ranking_lab.benchmark --out reports/replay
 ```
 
 The GitHub change history separates the original benchmark snapshot from the corrected package. The pull request provides the implementation diff and hosted checks. It does not imply that another person reviewed or approved the change.
+
+## Follow-up verification
+
+A further boundary check found that casting integer scores to float64 could merge adjacent values above 2**53. For example, `[9007199254740992, 9007199254740993]` incorrectly ranked item zero first after the cast. Integer sorting now uses an exact order-reversing bitwise complement, preserving signed and unsigned integer order without negation overflow. Two additional cases cover large signed values and uint64 maxima. Floating-point benchmark results are unchanged.
+
+CI now points its report-based tests at the freshly generated replay directory rather than only the committed split snapshot. A new report-contract check verifies shared comparator target counts, catalogue size, test-batch size and validation-selected checkpoint. The current suite has 29 passing tests; the original 26-test validation remains recorded in the first fix PR.

@@ -24,8 +24,10 @@ def ranking_scores(predictions, truths, k=3):
         raise ValueError("truths must lie inside the scored catalogue")
     if isinstance(k, (bool, np.bool_)) or not isinstance(k, (int, np.integer)) or not 1 <= k <= predictions.shape[1]:
         raise ValueError("k must be an integer from 1 through the catalogue size")
-    # Float conversion prevents integer negation overflow in descending sorting.
-    ranks = np.argsort(-predictions.astype(np.float64), axis=1, kind="stable")
+    # Complement reverses integer order exactly, including signed minima and
+    # uint64 maxima. A float cast would merge distinct integers above 2**53.
+    descending = np.bitwise_not(predictions) if np.issubdtype(predictions.dtype, np.integer) else -predictions
+    ranks = np.argsort(descending, axis=1, kind="stable")
     positions = np.argmax(ranks == truths[:, None], axis=1)
     hits = (positions < k).astype(float)
     ndcg = np.where(positions < k, 1 / np.log2(positions + 2), 0)
