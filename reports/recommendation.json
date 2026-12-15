@@ -1,5 +1,6 @@
 {
-  "setting": "Synthetic sequential grocery choices, known generator; not real shopper behaviour",
+  "setting": "Synthetic grocery sequences; not real shopper behaviour",
+  "seed": 12,
   "households": 600,
   "splits": [
     360,
@@ -8,8 +9,13 @@
   ],
   "catalogue": 30,
   "training_examples": 2880,
+  "training_events_per_comparator": {
+    "gru": 2880,
+    "popularity": 2880,
+    "transition": 2880
+  },
   "selected_epoch": 4,
-  "evaluation": "One next-item prediction per held-out household; full 30-item catalogue; disjoint households; epoch selected on validation NDCG only",
+  "evaluation": "One next item per held-out household; full catalogue; disjoint households; validation-only checkpoint selection",
   "test": {
     "gru": {
       "recall_at_3": 0.8416666666666667,
@@ -20,15 +26,40 @@
       "ndcg_at_3": 0.056348829226190965
     },
     "transition": {
-      "recall_at_3": 0.8416666666666667,
-      "ndcg_at_3": 0.8355154958928577
+      "recall_at_3": 0.8333333333333334,
+      "ndcg_at_3": 0.8302577479464287
     }
   },
-  "recall_delta_gru_minus_transition": 0.0,
+  "recall_delta_gru_minus_transition": 0.008333333333333333,
   "paired_household_bootstrap_95_interval": [
-    -0.03333333333333333,
-    0.03333333333333333
+    -0.016666666666666666,
+    0.03770833333333314
   ],
+  "inference_batch_size": 120,
+  "local_cpu_timing": {
+    "gru": {
+      "batch_median_ms": 0.157521,
+      "batch_p95_ms": 0.21147514999999986,
+      "repeats": 30
+    },
+    "popularity": {
+      "batch_median_ms": 0.001708,
+      "batch_p95_ms": 0.003974849999999997,
+      "repeats": 30
+    },
+    "transition": {
+      "batch_median_ms": 0.001334,
+      "batch_p95_ms": 0.0030479499999999937,
+      "repeats": 30
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "numpy": "2.5.5",
+    "torch": "2.15.0",
+    "platform": "macOS-15.6.1-arm64-arm-64bit",
+    "torch_threads": 2
+  },
   "validation_history": [
     {
       "epoch": 1,
@@ -131,5 +162,5 @@
       "ndcg_at_3": 0.8385910812797621
     }
   ],
-  "limitations": "Synthetic pattern learning only; no live A/B test, causal result, GNN, RL or production recommender. Simple transition baseline may match or outperform the GRU."
+  "limitations": "One generated dataset/seed; bootstrap conditions on this fitted model. No live A/B test, GNN, RL or production recommender. Local timings exclude ranking, IO and network; no financial serving-cost claim. Synthetic generator favours a transition baseline."
 }

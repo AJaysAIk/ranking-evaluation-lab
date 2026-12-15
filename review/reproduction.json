@@ -1,0 +1,18 @@
+{
+  "metric_truncation": {
+    "prediction_rows": 2,
+    "truth_rows": 1,
+    "original_returned": {
+      "recall_at_3": 1.0,
+      "ndcg_at_3": 1.0
+    },
+    "fixed_rejection": "one truth is required for every prediction row"
+  },
+  "comparator_exposure": {
+    "neural_target_events": 8,
+    "original_transition_events": 11,
+    "fixed_transition_events": 8,
+    "fixed_popularity_events": 8
+  },
+  "scope": "Review of an existing portfolio benchmark; not a review of somebody else's pull request or an external reviewer endorsement."
+}

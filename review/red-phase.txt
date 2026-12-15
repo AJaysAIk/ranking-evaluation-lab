@@ -1,0 +1,17 @@
+FF                                                                       [100%]
+=================================== FAILURES ===================================
+_________________ test_original_must_reject_missing_truth_rows _________________
+review/test_original_regressions.py:15: in test_original_must_reject_missing_truth_rows
+    with pytest.raises(ValueError):
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+E   Failed: DID NOT RAISE ValueError
+___________ test_original_transition_must_share_neural_target_events ___________
+review/test_original_regressions.py:22: in test_original_transition_must_share_neural_target_events
+    assert len(original_transition_pairs)==len(neural_targets)
+E   assert 11 == 8
+E    +  where 11 = len([(0, 1), (1, 2), (2, 3), (3, 4), (4, 5), (5, 6), ...])
+E    +  and   8 = len([3, 4, 5, 6, 7, 8, ...])
+=========================== short test summary info ============================
+FAILED review/test_original_regressions.py::test_original_must_reject_missing_truth_rows
+FAILED review/test_original_regressions.py::test_original_transition_must_share_neural_target_events
+2 failed in 2.51s
