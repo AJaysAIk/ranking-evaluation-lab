@@ -48,6 +48,15 @@ def test_integer_minimum_does_not_overflow_sorting():
     assert result["recall_at_1"]==1
 
 
+@pytest.mark.parametrize("scores",[
+    np.array([[2**53,2**53+1]],dtype=np.int64),
+    np.array([[2**64-2,2**64-1]],dtype=np.uint64),
+])
+def test_large_integer_rankings_keep_exact_order(scores):
+    result,_=ranking_scores(scores,[1],k=1)
+    assert result["recall_at_1"]==1
+
+
 def test_rejects_non_numeric_and_complex_scores():
     for value in [[['a','b']],[[1+2j,2+1j]]]:
         with pytest.raises(ValueError,match="real numbers"):ranking_scores(value,[1],k=1)

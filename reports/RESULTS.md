@@ -24,6 +24,6 @@ The original saved experiment had complete labels. The separate incomplete-batch
 
 ## Checks and limits
 
-26 fixed-implementation tests passed locally. Two explicit red-phase tests fail against the preserved original, reproducing the two findings. Hosted CI replays training and runs the passing suite.
+29 fixed-implementation tests passed locally. Two explicit red-phase tests fail against the preserved original, reproducing the two findings. Hosted CI replays training and runs the passing suite.
 
 Synthetic data, one seed, one trained model. The generator largely follows item-to-item transitions, which favours that baseline. No real shoppers, live experiment, production recommendation service or causal conclusion. The bootstrap captures household resampling conditional on this fitted model and generated dataset.

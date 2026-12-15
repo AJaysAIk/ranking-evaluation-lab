@@ -14,4 +14,4 @@ E    +  and   8 = len([3, 4, 5, 6, 7, 8, ...])
 =========================== short test summary info ============================
 FAILED review/test_original_regressions.py::test_original_must_reject_missing_truth_rows
 FAILED review/test_original_regressions.py::test_original_transition_must_share_neural_target_events
-2 failed in 2.51s
+2 failed in 0.80s
