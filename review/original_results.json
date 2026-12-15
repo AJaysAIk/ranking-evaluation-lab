@@ -1,0 +1,135 @@
+{
+  "setting": "Synthetic sequential grocery choices, known generator; not real shopper behaviour",
+  "households": 600,
+  "splits": [
+    360,
+    120,
+    120
+  ],
+  "catalogue": 30,
+  "training_examples": 2880,
+  "selected_epoch": 4,
+  "evaluation": "One next-item prediction per held-out household; full 30-item catalogue; disjoint households; epoch selected on validation NDCG only",
+  "test": {
+    "gru": {
+      "recall_at_3": 0.8416666666666667,
+      "ndcg_at_3": 0.8313488292261909
+    },
+    "popularity": {
+      "recall_at_3": 0.075,
+      "ndcg_at_3": 0.056348829226190965
+    },
+    "transition": {
+      "recall_at_3": 0.8416666666666667,
+      "ndcg_at_3": 0.8355154958928577
+    }
+  },
+  "recall_delta_gru_minus_transition": 0.0,
+  "paired_household_bootstrap_95_interval": [
+    -0.03333333333333333,
+    0.03333333333333333
+  ],
+  "validation_history": [
+    {
+      "epoch": 1,
+      "recall_at_3": 0.8333333333333334,
+      "ndcg_at_3": 0.7817441461309548
+    },
+    {
+      "epoch": 2,
+      "recall_at_3": 0.8666666666666667,
+      "ndcg_at_3": 0.8315464876785729
+    },
+    {
+      "epoch": 3,
+      "recall_at_3": 0.8416666666666667,
+      "ndcg_at_3": 0.8344244146130955
+    },
+    {
+      "epoch": 4,
+      "recall_at_3": 0.85,
+      "ndcg_at_3": 0.8427577479464288
+    },
+    {
+      "epoch": 5,
+      "recall_at_3": 0.85,
+      "ndcg_at_3": 0.8416666666666667
+    },
+    {
+      "epoch": 6,
+      "recall_at_3": 0.85,
+      "ndcg_at_3": 0.8427577479464288
+    },
+    {
+      "epoch": 7,
+      "recall_at_3": 0.85,
+      "ndcg_at_3": 0.8416666666666667
+    },
+    {
+      "epoch": 8,
+      "recall_at_3": 0.85,
+      "ndcg_at_3": 0.8416666666666667
+    },
+    {
+      "epoch": 9,
+      "recall_at_3": 0.8333333333333334,
+      "ndcg_at_3": 0.8333333333333334
+    },
+    {
+      "epoch": 10,
+      "recall_at_3": 0.8333333333333334,
+      "ndcg_at_3": 0.8333333333333334
+    },
+    {
+      "epoch": 11,
+      "recall_at_3": 0.8333333333333334,
+      "ndcg_at_3": 0.8333333333333334
+    },
+    {
+      "epoch": 12,
+      "recall_at_3": 0.8416666666666667,
+      "ndcg_at_3": 0.8385910812797621
+    },
+    {
+      "epoch": 13,
+      "recall_at_3": 0.85,
+      "ndcg_at_3": 0.8427577479464288
+    },
+    {
+      "epoch": 14,
+      "recall_at_3": 0.8416666666666667,
+      "ndcg_at_3": 0.8375
+    },
+    {
+      "epoch": 15,
+      "recall_at_3": 0.85,
+      "ndcg_at_3": 0.8427577479464288
+    },
+    {
+      "epoch": 16,
+      "recall_at_3": 0.8416666666666667,
+      "ndcg_at_3": 0.8375
+    },
+    {
+      "epoch": 17,
+      "recall_at_3": 0.8333333333333334,
+      "ndcg_at_3": 0.8333333333333334
+    },
+    {
+      "epoch": 18,
+      "recall_at_3": 0.8333333333333334,
+      "ndcg_at_3": 0.8333333333333334
+    },
+    {
+      "epoch": 19,
+      "recall_at_3": 0.8416666666666667,
+      "ndcg_at_3": 0.8385910812797621
+    },
+    {
+      "epoch": 20,
+      "recall_at_3": 0.8416666666666667,
+      "ndcg_at_3": 0.8385910812797621
+    }
+  ],
+  "limitations": "Synthetic pattern learning only; no live A/B test, causal result, GNN, RL or production recommender. Simple transition baseline may match or outperform the GRU."
+}
