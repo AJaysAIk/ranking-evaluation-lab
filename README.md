@@ -8,7 +8,6 @@ A small, runnable PyTorch next-item recommendation benchmark, with a code-review
 - [Code review](review/CODE_REVIEW.md): two findings, exact reproduction, fixes and regression tests.
 - [Executable benchmark](src/ranking_lab/benchmark.py) and [ranking metrics](src/ranking_lab/metrics.py).
 - [Recorded results](reports/recommendation.json) and [before/after reproduction](review/reproduction.json).
-- [Interview walkthrough](INTERVIEW_WALKTHROUGH.md).
 
 ## What it does
 
